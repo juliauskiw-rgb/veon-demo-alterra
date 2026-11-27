@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo-dark.svg";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { nav, phones, email, mailto } from "../data/site";
+---
+<header class="site-header" data-rec="U-R001,W-R007">
+  <div class="container site-header__row">
+    <a class="site-header__logo" href="#top" aria-label="Alterra Group, на початок сторінки">
+      <Image src={logo} alt="" width={160} height={38} loading="eager" />
+    </a>
+    <nav class="site-nav" aria-label="Розділи головної">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__tools">
+      <div class="lang" aria-label="Мова сайту">
+        <span class="lang__current" aria-current="true">UA</span>
+        <FutureLink note="Розділ у розробці" class="lang__other">EN</FutureLink>
+      </div>
+      <a class="btn btn--primary btn--sm site-header__phone" href={phones.main.tel} data-rec="U-R007">
+        <Icon name="phone" size={18} />
+        <span>{phones.main.display}</span>
+      </a>
+      <a class="icon-btn site-header__call" href={phones.main.tel} aria-label={`Подзвонити ${phones.main.display}`}>
+        <Icon name="phone" />
+      </a>
+      <button class="icon-btn icon-btn--menu" type="button" popovertarget="mobile-menu" aria-controls="mobile-menu" aria-label="Відкрити меню">
+        <Icon name="menu" />
+        <span class="icon-btn__text">Меню</span>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="mobile-menu" class="mobile-menu" popover aria-label="Меню">
+  <div class="mobile-menu__top">
+    <button class="icon-btn icon-btn--dark" type="button" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Закрити меню">
+      <Icon name="close" />
+    </button>
+  </div>
+  <nav aria-label="Меню розділів">
+    <ul class="mobile-menu__list">
+      {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+    </ul>
+  </nav>
+  <div class="mobile-menu__contacts">
+    <a href={phones.main.tel}>{phones.main.display}</a>
+    <a href={mailto()}>{email}</a>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo-light.svg";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { nav, phones, email, mailto, socials } from "../data/site";
+const year = 2026;
+---
+<footer class="site-footer on-dark">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="#top" class="site-footer__logo" aria-label="Alterra Group, на початок сторінки">
+        <Image src={logo} alt="" width={160} height={38} loading="lazy" />
+      </a>
+      <p class="site-footer__muted">Склади, виробничі та комерційні приміщення у Львові, Вінниці й на Київщині.</p>
+    </div>
+    <nav class="site-footer__col" aria-label="Розділи головної у футері">
+      <p class="site-footer__h">Головна</p>
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div class="site-footer__col">
+      <p class="site-footer__h">Сторінки</p>
+      <ul>
+        <li><FutureLink note="Розділ у розробці">Усі об'єкти</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці">Built-to-suit</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці">Девелопмент</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці">Property management</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці">Alterra Facility</FutureLink></li>
+        <li><FutureLink note="Розділ у розробці">Блог</FutureLink></li>
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <p class="site-footer__h">Зв'язок</p>
+      <ul>
+        <li><a href={phones.main.tel}>{phones.main.display}</a></li>
+        <li><a href={mailto()}>{email}</a></li>
+      </ul>
+      <ul class="socials">
+        {socials.map((s) => (
+          <li><a class="icon-btn icon-btn--dark" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} Alterra Group (нова вкладка)`}><Icon name={s.name === "Instagram" ? "instagram" : "youtube"} /></a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__legal">
+    <p>© {year} ТОВ «АЛЬТЕРРА ГРУП», ЄДРПОУ 40247818</p>
+    <FutureLink note="Розділ у розробці">Політика конфіденційності</FutureLink>
+  </div>
+</footer>

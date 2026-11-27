@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import gates from "../assets/photos/prostir-gates.jpg";
+import Icon from "./Icon.astro";
+import { phones } from "../data/site";
+---
+<section id="specs" class="section specs">
+  <div class="container specs__grid">
+    <div class="specs__main">
+      <div class="section__head">
+        <h2>Параметри приміщень</h2>
+        <p>Склади у Львові та Вінниці у власність або в оренду, за даними компанії.</p>
+      </div>
+      <dl class="passport">
+        <div class="passport__item passport__item--area" data-reveal style="--reveal-delay:0ms">
+          <dt>Площа приміщення</dt>
+          <dd><span class="num passport__num">250–10&nbsp;000</span> <span class="passport__unit">м²</span></dd>
+          <span class="dim dim--h" aria-hidden="true"></span>
+        </div>
+        <div class="passport__item passport__item--height" data-reveal style="--reveal-delay:80ms">
+          <span class="dim dim--v" aria-hidden="true"></span>
+          <dt>Висота</dt>
+          <dd><span class="num passport__num">6–12</span> <span class="passport__unit">м</span></dd>
+        </div>
+        <div class="passport__item passport__item--load" data-reveal style="--reveal-delay:160ms">
+          <dt>Навантаження на підлогу</dt>
+          <dd><span class="num passport__num">3,5–5,5</span> <span class="passport__unit">т/м²</span></dd>
+          <span class="dim dim--floor" aria-hidden="true"></span>
+        </div>
+      </dl>
+      <a class="btn btn--primary" href={phones.main.tel}>
+        <Icon name="phone" size={20} />
+        <span>Підібрати приміщення</span>
+      </a>
+    </div>
+    <figure class="specs__photo">
+      <Image src={gates} alt="Складський комплекс Prostir: червоний портал із великими секційними воротами" widths={[400, 700, 1000, 1200]} sizes="(min-width: 1024px) 40vw, 100vw" formats={["avif", "webp"]} loading="lazy" decoding="async" data-rec="W-R001,W-R006" />
+      <figcaption>Prostir, Львівська область</figcaption>
+    </figure>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { timeline, offices } from "../data/site";
+---
+<section id="about" class="section section--surface about">
+  <div class="container">
+    <div class="section__head">
+      <h2>Про Alterra Group</h2>
+      <p>Девелопер складської, логістичної, індустріальної та комерційної нерухомості: від ділянки до управління готовим об'єктом.</p>
+    </div>
+    <ol class="timeline" data-reveal data-ruler aria-label="Хронологія компанії">
+      {timeline.map((t, i) => (
+        <li class="timeline__item" style={`--i:${i}`}>
+          <span class="timeline__year num">{t.year}</span>
+          <span class="timeline__text">{t.text}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="about__bottom">
+      <blockquote class="press">
+        <p class="press__text">У Львові завершили будівництво логістичного центру PORT.LVIV площею 77&nbsp;000&nbsp;м².</p>
+        <footer class="press__src">Forbes Україна, березень 2025</footer>
+      </blockquote>
+      <div class="about__offices">
+        <h3>Офіси</h3>
+        <ul class="cities">
+          {offices.map((o) => <li>{o.city}</li>)}
+        </ul>
+        <FutureLink note="Розділ у розробці">Більше про компанію</FutureLink>
+      </div>
+    </div>
+  </div>
+</section>

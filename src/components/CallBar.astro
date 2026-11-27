@@ -1,0 +1,14 @@
+---
+import Icon from "./Icon.astro";
+import { phones, mailto } from "../data/site";
+---
+<div class="callbar" data-rec="U-R001">
+  <a class="btn btn--primary callbar__btn" href={phones.main.tel}>
+    <Icon name="phone" size={20} />
+    <span>Подзвонити</span>
+  </a>
+  <a class="btn btn--dark callbar__btn" href={mailto()}>
+    <Icon name="mail" size={20} />
+    <span>Написати</span>
+  </a>
+</div>

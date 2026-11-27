@@ -1,0 +1,35 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phones } from "../data/site";
+---
+<section id="invest" class="section invest on-dark" data-rec="U-R009">
+  <div class="container invest__grid">
+    <div class="invest__head">
+      <h2>Інвесторам</h2>
+      <p class="invest__lead">Купівля виробничого або складського приміщення, а оренду та обслуговування бере на себе компанія.</p>
+    </div>
+    <ul class="claims">
+      <li class="claim">
+        <span class="claim__big num">Купівля + управління</span>
+        <span class="claim__text">приміщення у власність, управління орендою від компанії</span>
+      </li>
+      <li class="claim">
+        <span class="claim__big num">8–11% річних у $</span>
+        <span class="claim__text">заявлена компанією дохідність</span>
+      </li>
+      <li class="claim">
+        <span class="claim__big num">3–5 років</span>
+        <span class="claim__text">строк оренди у $ з індексацією</span>
+      </li>
+    </ul>
+    <p class="invest__note">Умови заявлені компанією й не є гарантією дохідності. Деталі та актуальні пропозиції надає відділ продажу.</p>
+    <div class="actions invest__actions">
+      <a class="btn btn--primary" href={phones.sales.tel} data-rec="U-R007">
+        <Icon name="phone" size={20} />
+        <span>Відділ продажу <span class="nowrap">{phones.sales.display}</span></span>
+      </a>
+      <FutureLink note="Розділ у розробці">Інвестиції детально</FutureLink>
+    </div>
+  </div>
+</section>

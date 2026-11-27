@@ -1,0 +1,31 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { btsStages, phones, mailto } from "../data/site";
+---
+<section id="bts" class="section section--surface bts">
+  <div class="container">
+    <div class="bts__top">
+      <h2 class="bts__title">Built-to-suit: будівництво під ваше ТЗ</h2>
+      <p class="bts__term"><span class="num bts__num">6–8</span> <span class="bts__unit">місяців</span></p>
+      <p class="bts__lead">Заявлений строк будівництва під ключ за технічним завданням клієнта. Компанія веде об'єкт від ділянки до управління.</p>
+    </div>
+    <ol class="ruler-steps" data-reveal data-ruler aria-label="Етапи девелопменту">
+      {btsStages.map((s, i) => (
+        <li class="ruler-steps__item" style={`--i:${i}`}><span class="ruler-steps__n num">{i + 1}</span><span>{s}</span></li>
+      ))}
+    </ol>
+    <div class="actions">
+      <a class="btn btn--primary" href={mailto("Built-to-suit: технічне завдання")}>
+        <Icon name="mail" size={20} />
+        <span>Надіслати ТЗ</span>
+      </a>
+      <a class="btn btn--ghost" href={phones.main.tel}>
+        <Icon name="phone" size={20} />
+        <span>Подзвонити</span>
+      </a>
+      <a class="link" href="#objects">Збудовані об'єкти</a>
+      <FutureLink note="Розділ у розробці">Детально про built-to-suit</FutureLink>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+import Icon from "./Icon.astro";
+import { phones, email, mailto, offices, mapUrl } from "../data/site";
+const list = [phones.main, phones.extra, phones.sales];
+---
+<section id="contacts" class="section contacts" data-rec="U-R007">
+  <div class="container">
+    <div class="section__head">
+      <h2>Контакти</h2>
+      <p>Подзвоніть або напишіть: відділ продажу підбере приміщення, розповість про built-to-suit та інвестиції.</p>
+    </div>
+    <ul class="phones">
+      {list.map((p) => (
+        <li class="phones__item">
+          <span class="phones__label">{p.label}</span>
+          <a class="phones__num" href={p.tel}>{p.display}</a>
+        </li>
+      ))}
+      <li class="phones__item">
+        <span class="phones__label">E-mail</span>
+        <a class="phones__num phones__num--mail" href={mailto()}>{email}</a>
+      </li>
+    </ul>
+    <ul class="offices">
+      {offices.map((o) => (
+        <li class="office">
+          <h3>{o.city}</h3>
+          <p>{o.address}</p>
+          <a class="link office__map" href={mapUrl(o.query)} target="_blank" rel="noopener noreferrer">
+            <Icon name="pin" size={18} />
+            <span>Відкрити на карті</span>
+            <span class="visually-hidden">(офіс {o.city}, відкриється в новій вкладці)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

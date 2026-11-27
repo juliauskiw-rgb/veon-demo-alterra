@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets";
+import facade from "../assets/photos/formatsia-lviv-facade.jpg";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phones } from "../data/site";
+---
+<section id="industrial" class="section industrial on-accent">
+  <div class="container industrial__grid">
+    <div class="industrial__text">
+      <h2>Виробництво в індустріальному парку FORMATSIA</h2>
+      <p class="industrial__lead">FORMATSIA.LVIV у Львові та FORMATSIA.VINNYTSIA у Вінниці: виробничі приміщення від 250&nbsp;м² для резидентів парку.</p>
+      <ul class="perks">
+        <li class="perk" data-reveal style="--reveal-delay:0ms"><span class="num perk__num">18%</span><span class="perk__text">податку на прибуток: звільнення</span></li>
+        <li class="perk" data-reveal style="--reveal-delay:80ms"><span class="num perk__num">20%</span><span class="perk__text">ПДВ на імпортне обладнання: звільнення</span></li>
+        <li class="perk" data-reveal style="--reveal-delay:160ms"><span class="num perk__num">до 10%</span><span class="perk__text">ввізного мита: звільнення</span></li>
+      </ul>
+      <p class="industrial__note">Пільги заявлені компанією для резидентів; умови уточнюйте на консультації.</p>
+      <div class="actions">
+        <a class="btn btn--dark" href={phones.main.tel}>
+          <Icon name="phone" size={20} />
+          <span>Подзвонити</span>
+        </a>
+        <FutureLink note="Розділ у розробці">Про індустріальні парки</FutureLink>
+      </div>
+    </div>
+    <figure class="industrial__photo">
+      <Image src={facade} alt="Індустріальний парк FORMATSIA.LVIV: фасад виробничого корпусу з темного металу і зелених панелей, ворота на рівні землі" widths={[480, 800, 1200, 1600]} sizes="(min-width: 1024px) 45vw, 100vw" formats={["avif", "webp"]} loading="lazy" decoding="async" data-rec="W-R001,W-R006" />
+      <figcaption>FORMATSIA.LVIV, Львів</figcaption>
+    </figure>
+  </div>
+</section>

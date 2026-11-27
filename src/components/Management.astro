@@ -1,0 +1,29 @@
+---
+import { Image } from "astro:assets";
+import photo from "../assets/photos/port-operation.jpg";
+import FutureLink from "./FutureLink.astro";
+---
+<section id="management" class="section management">
+  <div class="container management__grid">
+    <div class="section__head management__head">
+      <h2>Управління та експлуатація</h2>
+      <p>Після угоди об'єкт не залишається без господаря: компанія шукає орендарів і обслуговує будівлю.</p>
+    </div>
+    <div class="management__halves">
+      <article class="half">
+        <h3>Property management</h3>
+        <p>Пошук орендарів, технічна, юридична та фінансова підтримка об'єкта.</p>
+        <FutureLink note="Розділ у розробці">Про property management</FutureLink>
+      </article>
+      <article class="half">
+        <h3>Alterra Facility</h3>
+        <p>Експлуатація та обслуговування комерційної нерухомості.</p>
+        <FutureLink note="Розділ у розробці">Про Alterra Facility</FutureLink>
+      </article>
+    </div>
+    <figure class="management__photo">
+      <Image src={photo} alt="PORT.LVIV з висоти: складські корпуси вздовж дороги, зелена зона і паркування" widths={[480, 800, 1200, 1600]} sizes="(min-width: 1024px) 50vw, 100vw" formats={["avif", "webp"]} loading="lazy" decoding="async" data-rec="W-R001,W-R006" />
+      <figcaption>PORT.LVIV в експлуатації</figcaption>
+    </figure>
+  </div>
+</section>

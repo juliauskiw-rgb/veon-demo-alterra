@@ -1,0 +1,68 @@
+/* Hallmark · shape: custom · genre: modern-minimal · theme: custom · job: hire · idea: "Нерухомість у метрах: головна говорить мовою технічного паспорта приміщення, а фірмова шкала відміряє реальні величини клієнта" · vibe: "інженерно точно, бетон, сигнальний помаранчевий, реальні об'єкти"
+ * paper: #ECECE8 · accent: #E94E1B · display: Geologica · body: IBM Plex Sans · hero: H1 з містами + дзвінок + селектор «Мені потрібно» над панорамою PORT зі шкалою площ · nav: світла закріплена, 7 якорів + номер · footer: графітовий, колонки, без вордмарку · imagery: client photos · signature: помаранчева шкала з реальними числами
+ * axes: light/geometric-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, рух обмежено шкалою, появою чисел і станами; решта статична */
+/* Hallmark · answer 11 · фото картки scale(1.03) у межах рамки, лише hover:hover · ефект 4 затвердженої концепції (concept.md «Рух») */
+/* Hallmark · answer 41 · accent-ink #B83A10 ніколи не стоїть на #E94E1B: лише дрібний текст на світлому фоні · concept.md Look */
+/* Hallmark · answer 42 · футер затверджений: графітовий, колонки, без вордмарку · concept.md «Футер» */
+/* Hallmark · answer 49 · кнопки з номером: номер у nowrap, перенос лише перед номером на вузьких екранах · дзвінок з номером вимагає ux/demo-home.md §10 */
+/* Hallmark · answer 59 · 9 розділів + футер: порядок і склад з ux/demo-home.md §5, кожен розділ несе факт клієнта */
+/* Hallmark · answer F4 · графітова заливна кнопка лише на помаранчевому розділі й у нижній панелі; фільтр — стан перемикача · concept.md «Ключові компоненти» */
+/* Hallmark · answer 23 · .ruler__line — смуга 6–22 px зі шкалою поділок, не заливка вʼюпорту; мітки 250 і 10 000 м² графітові · signature concept.md */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). One token system for the whole site. */
+:root {
+  /* colour: concept.md «Дизайн-система для FULL» */
+  --color-bg: #ECECE8;
+  --color-surface: #F7F7F4;
+  --color-text: #1D1D1B;
+  --color-graphite: #1D1D1B;
+  --color-muted: #5C5C57;
+  --color-muted-on-dark: #A3A39C;
+  --color-accent: #E94E1B;
+  --color-on-accent: #121211;
+  --color-accent-ink: #B83A10;
+  --color-on-dark: #F2F2EE;
+  --color-border: #CFCFC8;
+  --color-border-strong: #5C5C57;
+  --color-focus: #1D1D1B;
+  --color-focus-on-dark: #F2F2EE;
+
+  /* type */
+  --font-display: "Geologica Variable", "Geologica", Arial, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", Arial, system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-17: 1.0625rem;
+  --fs-22: 1.375rem;
+  --fs-36: clamp(1.75rem, 1.2rem + 1.8vw, 2.25rem);
+  --fs-56: clamp(1.875rem, 1.2rem + 3.4vw, 3.5rem);
+  --fs-96: clamp(3.25rem, 1.5rem + 6.5vw, 6rem);
+  --fs-hero: clamp(2.125rem, 5.2vw, 4.75rem);
+  --fs-number: clamp(3rem, 8vw, 8rem);
+  --lh-text: 1.55;
+  --lh-head: 1.08;
+
+  /* space: base 8 */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2.5rem;
+  --s-5: 4rem;
+  --s-6: 6.5rem;
+  --section-y: clamp(4rem, 2.6rem + 4.4vw, 6.5rem);
+  --gap: 1.5rem;
+  --gutter: clamp(1.25rem, -0.6rem + 6.6vw, 5rem);
+  --space: var(--gutter);
+  --container: 1280px;
+  --header-h: 64px;
+
+  /* shape and motion */
+  --radius: 2px;
+  --btn-h: 56px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 200ms;
+  --dur-scale: 800ms;
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 72px; --btn-h: 52px; }
+}

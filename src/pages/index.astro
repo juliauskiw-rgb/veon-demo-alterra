@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Objects from "../components/Objects.astro";
+import Specs from "../components/Specs.astro";
+import Industrial from "../components/Industrial.astro";
+import Bts from "../components/Bts.astro";
+import Invest from "../components/Invest.astro";
+import Management from "../components/Management.astro";
+import About from "../components/About.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { phones, email, offices, socials } from "../data/site";
+
+const title = "Склади й виробничі приміщення — Львів, Вінниця | Alterra";
+const description = "Alterra Group: склади й виробничі приміщення 250–10 000 м² у власність або в оренду, індустріальні парки FORMATSIA, будівництво built-to-suit за 6–8 місяців.";
+
+const orgLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Alterra Group",
+  legalName: "ТОВ «АЛЬТЕРРА ГРУП»",
+  telephone: phones.main.display,
+  email,
+  address: offices.map((o) => ({ "@type": "PostalAddress", addressLocality: o.city, streetAddress: o.address, addressCountry: "UA" })),
+  sameAs: socials.map((s) => s.href),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Objects />
+  <Specs />
+  <Industrial />
+  <Bts />
+  <Invest />
+  <Management />
+  <About />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>

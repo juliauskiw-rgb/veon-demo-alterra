@@ -1,0 +1,62 @@
+---
+import { getImage } from "astro:assets";
+import wide from "../assets/photos/hero-port-wide.jpg";
+import narrow from "../assets/photos/hero-port-43.jpg";
+import Icon from "./Icon.astro";
+import { phones } from "../data/site";
+
+const h1 = "Склади та виробничі приміщення у Львові, Вінниці й на Київщині";
+// Art direction: 21:9 panorama from 768 px, 4:3 crop on phones. AVIF + WebP, srcset by slot width.
+const wideW = [960, 1440, 1920, 2400];
+const narrowW = [480, 800, 1200];
+const set = async (src: ImageMetadata, widths: number[], format: "avif" | "webp", quality: number) => {
+  const imgs = await Promise.all(widths.map((w) => getImage({ src, width: w, format, quality })));
+  return imgs.map((im, i) => `${im.src} ${widths[i]}w`).join(", ");
+};
+const wideAvif = await set(wide, wideW, "avif", 55);
+const wideWebp = await set(wide, wideW, "webp", 70);
+const narrowAvif = await set(narrow, narrowW, "avif", 50);
+const narrowWebp = await set(narrow, narrowW, "webp", 68);
+const fallback = await getImage({ src: narrow, width: 800, format: "webp", quality: 68 });
+---
+<section id="hero" class="hero" data-rec="U-R002,SEO-R006">
+  <div class="container hero__grid">
+    <h1 class="hero__title">{h1}</h1>
+    <div class="hero__aside">
+      <p class="hero__lead">У власність або в оренду, площею від 250 до 10 000 м². Збудовані об'єкти, будівництво під ваше ТЗ та управління.</p>
+      <a class="btn btn--primary btn--block-sm hero__call" href={phones.main.tel} data-rec="U-R007">
+        <Icon name="phone" size={20} />
+        <span>Подзвонити <span class="nowrap">{phones.main.display}</span></span>
+      </a>
+    </div>
+    <div class="hero__pick" role="group" aria-labelledby="pick-label">
+      <p id="pick-label" class="hero__pick-label">Мені потрібно</p>
+      <ul class="hero__pick-list">
+        <li><a class="btn btn--ghost" href="#objects">Склад або виробництво</a></li>
+        <li><a class="btn btn--ghost" href="#bts">Збудувати під ТЗ</a></li>
+        <li><a class="btn btn--ghost" href="#invest">Інвестувати</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <figure class="hero__panorama">
+    <div class="hero__frame">
+    <div class="ruler ruler--area" data-reveal data-ruler aria-hidden="true">
+      <span class="ruler__line"></span>
+      <span class="ruler__tick ruler__tick--start" style="--i:0"><span>250 м²</span></span>
+      <span class="ruler__tick ruler__tick--end" style="--i:1"><span>10 000 м²</span></span>
+    </div>
+    <picture data-rec="W-R001,W-R002,W-R005,W-R006,U-R004,SEO-R007">
+      <source media="(min-width: 768px)" type="image/avif" srcset={wideAvif} sizes="100vw" />
+      <source media="(min-width: 768px)" type="image/webp" srcset={wideWebp} sizes="100vw" />
+      <source type="image/avif" srcset={narrowAvif} sizes="100vw" />
+      <source type="image/webp" srcset={narrowWebp} sizes="100vw" />
+      <img class="hero__img" src={fallback.src} width="1400" height="1050" alt="Логістичний центр PORT.LVIV у Львові з висоти: складські корпуси, червона вежа, дороги й зелена зона" fetchpriority="high" loading="eager" decoding="async" />
+    </picture>
+    </div>
+    <figcaption class="hero__fact">
+      <span class="hero__fact-num">145 629 м²</span>
+      <span>введено в експлуатацію, за даними компанії</span>
+    </figcaption>
+  </figure>
+</section>

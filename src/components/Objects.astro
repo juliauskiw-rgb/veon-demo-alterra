@@ -1,0 +1,71 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { projects, regions, phones } from "../data/site";
+
+const sizes: Record<string, string> = {
+  wide: "(min-width: 1024px) 66vw, (min-width: 768px) 50vw, 96px",
+  tall: "(min-width: 1024px) 66vw, (min-width: 768px) 50vw, 96px",
+  narrow: "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 96px",
+};
+---
+<section id="objects" class="section section--surface objects" data-rec="U-R003,U-R004">
+  <div class="container">
+    <div class="objects__head">
+      <div class="section__head">
+        <h2>Об'єкти</h2>
+        <p>Збудовані й будовані комплекси Alterra Group у трьох регіонах. Площа вказана там, де вона підтверджена.</p>
+      </div>
+      <div class="filter" data-filter role="group" aria-label="Фільтр об'єктів за регіоном">
+        {regions.map((r) => (
+          <button type="button" class="filter__btn" data-value={r.id} aria-pressed={r.id === "all" ? "true" : "false"}>{r.label}</button>
+        ))}
+      </div>
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+
+    <ul class="objects__grid" data-objects>
+      {projects.map((p) => (
+        <li class:list={["obj", `obj--${p.size}`, { "obj--type": !p.photo }]} data-region={p.region}>
+          <article class="obj__inner">
+            {p.photo ? (
+              <div class="obj__media">
+                <Image
+                  src={p.photo}
+                  alt={p.alt ?? ""}
+                  widths={[192, 480, 800, 1200]}
+                  sizes={sizes[p.size] ?? sizes.narrow}
+                  formats={["avif", "webp"]}
+                  loading="lazy"
+                  decoding="async"
+                  data-rec="W-R001,W-R006"
+                />
+                {p.visual && <span class="obj__badge">Візуалізація</span>}
+              </div>
+            ) : (
+              <div class="obj__mark" aria-hidden="true"></div>
+            )}
+            <div class="obj__body">
+              <h3 class="obj__name" set:html={p.name.replace(".", ".<wbr>")} />
+              <ul class="obj__meta">
+                <li>{p.place}</li>
+                <li>{p.format}</li>
+                {p.status && <li class="obj__status">{p.status}</li>}
+              </ul>
+              {p.area && <p class="obj__area num">{p.area}</p>}
+            </div>
+            <div class="obj__actions">
+              <a class="btn btn--ghost btn--sm obj__call" href={phones.main.tel} aria-label={`Подзвонити щодо ${p.name}`}>
+                <Icon name="phone" size={18} />
+                <span class="obj__call-text">Подзвонити</span>
+              </a>
+              <FutureLink note="Розділ у розробці" class="obj__more">Детальніше</FutureLink>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+    <p class="objects__all"><FutureLink note="Розділ у розробці">Усі об'єкти</FutureLink></p>
+  </div>
+</section>
